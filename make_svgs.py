@@ -213,109 +213,81 @@ def header(name, label, title):
     save(f"h-{name}.svg", svg(1200, 150, f"{label}: {title}", style, body, {("M", 400): label, ("A", 800): title}))
 
 
-# =====================================================================  stats (odometer)
+# =====================================================================  stats (static)
 def stats():
     S = [("33,800+", ["images in my cross-facility", "waste-sorting benchmark"]),
          ("54,305", ["leaf images curated", "from 14 crops"]),
          ("0.917", ["Dice for crack segmentation", "on unseen source photos"]),
          ("47", ["Google Cloud skill badges,", "including BigQuery ML"])]
-    W, H, gap, cw = 1200, 200, 16, (1200 - 2 * 24 - 3 * 16) / 4
-    size, lh = 50, 58
-    dw = max(width("A", 900, d, size) for d in "0123456789")
-    body, style_rules, still = [], [], []
-    col = 0
+    W, H, gap, pad = 1200, 230, 16, 24
+    cw = (W - 2 * pad - 3 * gap) / 4
+    body = []
     for i, (num, lab) in enumerate(S):
-        x0 = 24 + i * (cw + gap)
-        body.append(f'<g class="card" style="animation-delay:{i * .12:.2f}s"><rect x="{x0:.1f}" y="24" width="{cw:.1f}" height="152" rx="16" fill="{BG2}" stroke="{LINE}"/>')
-        x = x0 + 22
-        for j, ch in enumerate(num):
-            if ch.isdigit():
-                d = int(ch)
-                strip = "".join(f'<text class="num" x="{x + dw / 2:.1f}" y="{88 + k * lh}" text-anchor="middle">{k % 10}</text>' for k in range(20))
-                target = (10 + d) * lh
-                body.append(f'<g clip-path="url(#sc{i})"><g class="od c{col}">{strip}</g></g>')
-                style_rules.append(f".c{col}{{animation:od{col} 12s {.2 + i * .15 + j * .08:.2f}s cubic-bezier(.2,.8,.2,1) infinite}}"
-                                   f"@keyframes od{col}{{0%{{transform:translateY(0)}}18%,90%{{transform:translateY(-{target}px)}}100%{{transform:translateY(-{target}px);opacity:0}}}}")
-                still.append(f".c{col}{{transform:translateY(-{target}px)}}")
-                col += 1
-                x += dw
-            else:
-                body.append(f'<text class="num" x="{x:.1f}" y="88">{esc(ch)}</text>')
-                x += width("A", 900, ch, size)
-        body.append(f'<defs><clipPath id="sc{i}"><rect x="{x0 + 10:.1f}" y="40" width="{cw - 20:.1f}" height="60"/></clipPath></defs>')
-        body.append("".join(f'<text class="lab" x="{x0 + 22:.1f}" y="{130 + n * 22}">{esc(t)}</text>' for n, t in enumerate(lab)) + "</g>")
-    style = f"""
-.num{{{font("A", 900, size, GOLD)}}}
-.lab{{{font("D", 400, 16, INK2)}}}
-.card{{animation:up .8s cubic-bezier(.2,.8,.2,1) both}}
-@keyframes up{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
-""" + "\n".join(style_rules) + "@media (prefers-reduced-motion:reduce){" + "".join(still) + "}"
-    used = {("A", 900): "0123456789,.+", ("D", 400): "".join("".join(l) for _, l in S)}
+        x0 = pad + i * (cw + gap)
+        body.append(f'<rect x="{x0:.1f}" y="{pad}" width="{cw:.1f}" height="{H - 2 * pad}" rx="16" fill="{BG2}" stroke="{LINE}"/>')
+        body.append(f'<text class="num" x="{x0 + 24:.1f}" y="{pad + 76}">{esc(num)}</text>')
+        body += [f'<text class="lab" x="{x0 + 24:.1f}" y="{pad + 122 + n * 27}">{esc(t)}</text>' for n, t in enumerate(lab)]
+    style = f'.num{{{font("A", 900, 50, GOLD)}}}\n.lab{{{font("D", 400, 18.5, INK)}}}'
+    used = {("A", 900): "".join(n for n, _ in S), ("D", 400): "".join("".join(l) for _, l in S)}
     save("stats.svg", svg(W, H, "33,800+ images benchmarked; 54,305 leaf images; 0.917 Dice; 47 Google Cloud skill badges", style, "".join(body), used))
 
 
-# =====================================================================  generalization-gap chart
+# =====================================================================  generalization-gap chart (static)
 def gap():
     panels = [
         ("PLANT DISEASE · WEIGHTED F1 · 14 CROPS", [
             ("Random train/test split", "EfficientNet-B4, ResNet-50, VGG-16", .948, .998, INK2, "0.948–0.998"),
             ("Species held out of training", "same three models", .347, .459, ROSE, "0.347–0.459"),
             ("50-shot fine-tuning", "ResNet-50", 0, .905, GOLD, "0.905")],
-         ["Lesion-crop classification added +12.6 F1 points", "(p = 0.004, 3 seeds)."]),
-        ("WASTESORTBENCH · MACRO-F1 AT UNSEEN PLANT", [
+         "Ranges span the three models. Lesion-crop classification added +12.6 F1 points (p = 0.004, 3 seeds)."),
+        ("WASTESORTBENCH · MACRO-F1 AT THE UNSEEN RECYCLING PLANT", [
             ("Baseline at the unseen plant", "DINOv2-B", 0, .33, ROSE, "0.33"),
             ("Appearance-robust recipe", "zero labels from the plant", 0, .46, GOLD, "0.46")],
-         ["Across held-out sites, 7 baselines lose 9–48 macro-F1", "points; the recipe improves every site by 9.0–13.7."]),
+         "Across held-out sites, 7 baselines lose 9–48 macro-F1 points; the recipe improves every site by 9.0–13.7."),
     ]
-    W, H = 1200, 470
-    pw = (W - 3 * 24) / 2
-    body, txt_d, txt_m, n = [], "", "", 0
-    for p, (title, rows, note) in enumerate(panels):
-        x0 = 24 + p * (pw + 24)
-        bx, bw = x0 + 26, pw - 52
-        body.append(f'<rect x="{x0:.1f}" y="24" width="{pw:.1f}" height="{H - 48}" rx="16" fill="{BG2}" stroke="{LINE}"/>')
-        body.append(f'<text class="hd" x="{x0 + 26:.1f}" y="62">{esc(title)}</text>')
-        txt_m += title
-        top, step = 92, 84
-        gy0, gy1 = top + 4, top + step * 3 - 10
-        for t in range(5):
-            gx = bx + bw * t / 4
-            body.append(f'<line x1="{gx:.1f}" y1="{gy0}" x2="{gx:.1f}" y2="{gy1}" stroke="{LINE}" />')
-            lab = ["0", "0.25", "0.50", "0.75", "1.0"][t]
+    W, pad = 1200, 24
+    LX, BX = pad + 32, pad + 400          # label column, bar area start
+    BW = W - pad - 40 - BX                # bar area width
+    STEP, TOP = 76, 78
+    body, y0, txt_m, txt_b, txt_d = [], pad, "", "", ""
+    for title, rows, note in panels:
+        ph = TOP + len(rows) * STEP + 34 + 52
+        body.append(f'<rect x="{pad}" y="{y0}" width="{W - 2 * pad}" height="{ph}" rx="16" fill="{BG2}" stroke="{LINE}"/>')
+        body.append(f'<text class="hd" x="{LX}" y="{y0 + 44}">{esc(title)}</text>')
+        gy0, gy1 = y0 + TOP - 8, y0 + TOP + len(rows) * STEP - 14
+        for t, lab in enumerate(["0", "0.25", "0.50", "0.75", "1.0"]):
+            gx = BX + BW * t / 4
+            body.append(f'<line x1="{gx:.1f}" y1="{gy0}" x2="{gx:.1f}" y2="{gy1}" stroke="{LINE2}"/>')
             anchor = "start" if t == 0 else "end" if t == 4 else "middle"
-            body.append(f'<text class="ax" x="{gx:.1f}" y="{gy1 + 18}" text-anchor="{anchor}">{lab}</text>')
-            txt_m += lab
+            body.append(f'<text class="ax" x="{gx:.1f}" y="{gy1 + 24}" text-anchor="{anchor}">{lab}</text>')
+        txt_m += title + "0.25.50.751.0"
         for r, (lab, sub, lo, hi, colr, val) in enumerate(rows):
-            y = top + r * step
-            body.append(f'<text class="rl" x="{bx:.1f}" y="{y + 16}">{esc(lab)}</text><text class="rs" x="{bx + width("D", 700, lab, 15) + 10:.1f}" y="{y + 16}">{esc(sub)}</text>')
-            txt_d += lab + sub
-            x1, x2 = bx + bw * lo, bx + bw * hi
-            delay = .3 + n * .25
-            body.append(f'<rect class="bar" style="animation-delay:{delay:.2f}s" x="{x1:.1f}" y="{y + 28}" width="{max(x2 - x1, 6):.1f}" height="22" rx="{11 if lo else 5}" fill="{colr}"/>')
-            if hi > .8 and lo == 0:
-                body.append(f'<text class="vl in" style="animation-delay:{delay + .8:.2f}s" x="{x2 - 10:.1f}" y="{y + 44}" text-anchor="end">{val}</text>')
+            y = y0 + TOP + r * STEP
+            body.append(f'<text class="rl" x="{LX}" y="{y + 22}">{esc(lab)}</text><text class="rs" x="{LX}" y="{y + 47}">{esc(sub)}</text>')
+            txt_b += lab; txt_d += sub
+            x1, x2 = BX + BW * lo, BX + BW * hi
+            body.append(f'<rect x="{x1:.1f}" y="{y + 10}" width="{max(x2 - x1, 8):.1f}" height="32" rx="{16 if lo else 6}" fill="{colr}"/>')
+            if lo == 0 and hi > .8:
+                body.append(f'<text class="vl dark" x="{x2 - 14:.1f}" y="{y + 33}" text-anchor="end">{val}</text>')
             elif hi > .8:
-                body.append(f'<text class="vl" style="animation-delay:{delay + .8:.2f}s" x="{x1 - 10:.1f}" y="{y + 44}" text-anchor="end">{val}</text>')
+                body.append(f'<text class="vl" x="{x1 - 14:.1f}" y="{y + 33}" text-anchor="end">{val}</text>')
             else:
-                body.append(f'<text class="vl" style="animation-delay:{delay + .8:.2f}s" x="{x2 + 10:.1f}" y="{y + 44}">{val}</text>')
+                body.append(f'<text class="vl" x="{x2 + 14:.1f}" y="{y + 33}">{val}</text>')
             txt_m += val
-            n += 1
-        for k, line in enumerate(note):
-            body.append(f'<text class="nt" x="{bx:.1f}" y="{H - 70 + k * 20}">{esc(line)}</text>')
-            txt_d += line
+        body.append(f'<text class="nt" x="{LX}" y="{y0 + ph - 26}">{esc(note)}</text>')
+        txt_d += note
+        y0 += ph + 18
+    H = y0 - 18 + pad
     style = f"""
-.hd{{{font("M", 400, 12, GOLD, "letter-spacing:1.8px")}}}
-.ax{{{font("M", 400, 11, MUTE)}}}
-.rl{{{font("D", 700, 15, INK)}}}
-.rs{{{font("D", 400, 14, MUTE)}}}
-.nt{{{font("D", 400, 14, MUTE)}}}
-.vl{{{font("M", 400, 13, INK)}animation:vl 10s infinite}}
-.vl.in{{fill:{BG}}}
-.bar{{transform-box:fill-box;transform-origin:left;animation:bar 10s cubic-bezier(.2,.8,.2,1) infinite}}
-@keyframes bar{{0%{{transform:scaleX(0)}}12%,92%{{transform:scaleX(1);opacity:1}}100%{{transform:scaleX(1);opacity:0}}}}
-@keyframes vl{{0%,4%{{opacity:0}}10%,92%{{opacity:1}}100%{{opacity:0}}}}"""
-    used = {("M", 400): txt_m, ("D", 700): "".join(r[0] for _, rows, _ in panels for r in rows), ("D", 400): txt_d}
-    save("gap.svg", svg(W, H, "Generalization gap: plant disease weighted F1 falls from 0.948–0.998 to 0.347–0.459 on held-out species and recovers to 0.905 with 50-shot fine-tuning; WasteSortBench plant macro-F1 rises from 0.33 to 0.46 with zero plant labels",
+.hd{{{font("M", 400, 16, GOLD, "letter-spacing:2px")}}}
+.ax{{{font("M", 400, 16, MUTE)}}}
+.rl{{{font("D", 700, 21, INK)}}}
+.rs{{{font("D", 400, 18, MUTE)}}}
+.nt{{{font("D", 400, 18, INK2)}}}
+.vl{{{font("M", 400, 20, INK, "font-weight:500")}}}
+.vl.dark{{fill:{BG}}}"""
+    used = {("M", 400): txt_m, ("D", 700): txt_b, ("D", 400): txt_d}
+    save("gap.svg", svg(W, int(H), "Generalization gap: plant disease weighted F1 falls from 0.948–0.998 to 0.347–0.459 on held-out species and recovers to 0.905 with 50-shot fine-tuning; WasteSortBench plant macro-F1 rises from 0.33 to 0.46 with zero plant labels",
                         style, "".join(body), used))
 
 
