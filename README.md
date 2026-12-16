@@ -6,13 +6,21 @@
   <a href="mailto:mistry.harsh1212@gmail.com"><img src="https://img.shields.io/badge/Email-mistry.harsh1212%40gmail.com-F6C343?style=for-the-badge&logo=gmail&logoColor=F3F0E8&labelColor=0A0A09" alt="Email"></a>
 </p>
 
-### → About me
+<img src="./assets/h-about.svg" alt="About: Models that hold up outside the lab" width="100%">
 
 I'm an M.Tech student in Computer Science and Engineering (Data Science and Analytics) at **MIT World Peace University, Pune** (2025–2027), after a B.Tech in Computer Science at KPGU, Vadodara.
 
 My research asks a practical question: **why do vision models that score well in testing fail at a new site, and how can they be fixed with few or no new labels?** I also build applied projects in NLP, speech and LLMs, and I check evaluation carefully. On one project I found that most of the test set overlapped with the training photos, so I re-scored the model on clean images only.
 
-### → Selected work
+<img src="./assets/stats.svg" alt="33,800+ images benchmarked; 54,305 leaf images curated; 0.917 Dice on unseen source photos; 47 Google Cloud skill badges" width="100%">
+
+<img src="./assets/h-research.svg" alt="Research: The generalization gap, measured" width="100%">
+
+Scores from my two M.Tech research projects, drawn on the same 0 to 1 scale: how far performance falls on unseen data, and how much the fix recovers.
+
+<img src="./assets/gap.svg" alt="Plant disease: weighted F1 0.948–0.998 on random splits, 0.347–0.459 on held-out species, 0.905 after 50-shot fine-tuning. WasteSortBench: plant macro-F1 0.33 baseline, 0.46 with the appearance-robust recipe and zero plant labels." width="100%">
+
+<img src="./assets/h-work.svg" alt="Projects: Selected work" width="100%">
 
 | Project | What it is | Result |
 |---|---|---|
@@ -24,31 +32,12 @@ My research asks a practical question: **why do vision models that score well in
 | [**Spoken Language ID**](https://github.com/Harsh2k03/Spoken-Language-Identification-Using-MFCC-Features-and-Machine-Learning) | Classifies Hindi, Gujarati and Marathi audio from MFCC features. Compares SVM / Random Forest with a CNN on MFCC spectrograms. | Tested on custom recordings |
 | [**FinFlexx**](https://github.com/Harsh2k03/Stock-Market-Prediction-and-Analysis-Model---Finflexx)<br><sub>Team of 4 · 2024</sub> | Stock analysis platform with a Linear Regression forecasting model on OHLCV data for 10 NSE and NASDAQ stocks. | KPGU nominee, Devang Mehta Excellence IT Award 2024 |
 
-### → Tools I use
+<img src="./assets/h-skills.svg" alt="Skills: What I work with" width="100%">
 
-<p>
-  <img src="https://img.shields.io/badge/Python-131311?style=flat-square&logo=python&logoColor=F6C343" alt="Python">
-  <img src="https://img.shields.io/badge/PyTorch-131311?style=flat-square&logo=pytorch&logoColor=F6C343" alt="PyTorch">
-  <img src="https://img.shields.io/badge/TensorFlow-131311?style=flat-square&logo=tensorflow&logoColor=F6C343" alt="TensorFlow">
-  <img src="https://img.shields.io/badge/scikit--learn-131311?style=flat-square&logo=scikitlearn&logoColor=F6C343" alt="scikit-learn">
-  <img src="https://img.shields.io/badge/pandas-131311?style=flat-square&logo=pandas&logoColor=F6C343" alt="pandas">
-  <img src="https://img.shields.io/badge/NumPy-131311?style=flat-square&logo=numpy&logoColor=F6C343" alt="NumPy">
-  <img src="https://img.shields.io/badge/OpenCV-131311?style=flat-square&logo=opencv&logoColor=F6C343" alt="OpenCV">
-  <img src="https://img.shields.io/badge/Hugging_Face-131311?style=flat-square&logo=huggingface&logoColor=F6C343" alt="Hugging Face">
-  <img src="https://img.shields.io/badge/LangChain-131311?style=flat-square&logo=langchain&logoColor=F6C343" alt="LangChain">
-  <img src="https://img.shields.io/badge/MLflow-131311?style=flat-square&logo=mlflow&logoColor=F6C343" alt="MLflow">
-  <img src="https://img.shields.io/badge/SQL-131311?style=flat-square&logo=mysql&logoColor=F6C343" alt="SQL">
-  <img src="https://img.shields.io/badge/Tableau-131311?style=flat-square&logo=tableau&logoColor=F6C343" alt="Tableau">
-  <img src="https://img.shields.io/badge/Google_Cloud-131311?style=flat-square&logo=googlecloud&logoColor=F6C343" alt="Google Cloud">
-  <img src="https://img.shields.io/badge/Flask-131311?style=flat-square&logo=flask&logoColor=F6C343" alt="Flask">
-  <img src="https://img.shields.io/badge/Gradio-131311?style=flat-square&logo=gradio&logoColor=F6C343" alt="Gradio">
-  <img src="https://img.shields.io/badge/Git-131311?style=flat-square&logo=git&logoColor=F6C343" alt="Git">
-</p>
+<img src="./assets/skills.svg" alt="Machine learning and analysis, deep learning, computer vision and NLP, and libraries, tools and cloud skills" width="100%">
 
-### → Credentials
+**Credentials:** SAP Certified Associate – Data Analyst · 47 Google Cloud skill badges, including BigQuery ML · Finalist, Odoo x LDCE Hackathon 2026
 
-- **SAP Certified Associate – Data Analyst** (SAP Analytics Cloud)
-- **47 Google Cloud skill badges**, including BigQuery ML
-- **Finalist**, Odoo x LDCE Hackathon 2026, Ahmedabad
+<img src="./assets/h-contact.svg" alt="Contact: Let's talk" width="100%">
 
-<sub>Open to Data Scientist and ML Engineer roles and internships · 2027 batch · Gujarat, India</sub>
+I'm looking for Data Scientist and ML Engineer roles and internships (2027 batch) at teams that work with real-world data. Email is the quickest way to reach me: **mistry.harsh1212@gmail.com**. You can also see more on my [portfolio](https://harsh2k03.github.io) or message me on [LinkedIn](https://www.linkedin.com/in/harshm12).
