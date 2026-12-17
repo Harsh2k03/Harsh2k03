@@ -10,9 +10,9 @@
 
 I'm an M.Tech student in Computer Science and Engineering (Data Science and Analytics) at **MIT World Peace University, Pune** (2025–2027), after a B.Tech in Computer Science at KPGU, Vadodara.
 
-My research asks a practical question: **why do vision models that score well in testing fail at a new site, and how can they be fixed with few or no new labels?** I also build applied projects in NLP, speech and LLMs, and I check evaluation carefully. On one project I found that most of the test set overlapped with the training photos, so I re-scored the model on clean images only.
+My research asks a practical question: **why do vision models that score well in testing fail at a new site, and how can they be fixed with few or no new labels?** I also build applied projects in NLP, speech and LLMs, and I check evaluation carefully. On one project I found that 434 of 437 test images were copies of training photos, so I flagged its score as unreliable instead of reporting it.
 
-<img src="./assets/stats.svg" alt="33,800+ images benchmarked; 54,305 leaf images curated; 0.917 Dice on unseen source photos; 47 Google Cloud skill badges" width="100%">
+<img src="./assets/stats.svg" alt="33,800+ images benchmarked; 54,305 leaf images curated; +12.6 F1 points on unseen plant species with zero new labels; 47 Google Cloud skill badges" width="100%">
 
 <img src="./assets/h-research.svg" alt="Research: The generalization gap, measured" width="100%">
 
@@ -26,7 +26,7 @@ Scores from my two M.Tech research projects, drawn on the same 0 to 1 scale: how
 |---|---|---|
 | **WasteSortBench**<br><sub>M.Tech research · 2026</sub> | Leave-one-dataset-out benchmark for waste-sorting models across 4 datasets (33,800+ images), from studio photos to a recycling plant. An appearance-robust recipe on DINOv2-B (camera-degradation augmentation, feature-style mixing, weight averaging). | 7 baselines lose 9–48 macro-F1 points at unseen sites. Plant macro-F1 **0.33 → 0.46** with zero plant labels |
 | **Cross-species plant disease**<br><sub>M.Tech research · 2026</sub> | 54,305 leaf images from 14 crops in 6 symptom classes. Tests EfficientNet-B4, ResNet-50 and VGG-16 on species held out of training, tracked in MLflow. | Weighted F1 falls from 0.948–0.998 to 0.347–0.459. **0.905** after 50-shot fine-tuning |
-| **CrackVision**<br><sub>Team of 2 · 2026</sub> | ResUNet50 crack segmentation with CBAM and attention gates, CLIP moisture detection, severity scoring and MiDaS 3D reconstruction in a Gradio app. | **0.917 Dice / 0.847 IoU** on photos from unseen sources |
+| **CrackVision**<br><sub>Team of 2 · 2026</sub> | ResUNet50 crack segmentation with CBAM and attention gates, CLIP moisture detection, severity scoring and MiDaS 3D reconstruction in a Gradio app. | Leakage audit: **434 of 437** test images were copies of training photos, so the test score is not a fair measure |
 | **Voice Runner 3D**<br><sub>Team of 2 · 2026</sub> | Offline voice-controlled game: Faster-Whisper/Vosk speech-to-text and spaCy intent matching on a multithreaded Pygame engine. | **90.5%** command F1 at 120–220 ms, 60 FPS |
 | [**AltTextPro**](https://github.com/Harsh2k03/AltTextpro)<br><sub>Team of 4 · 2025</sub> | Pairs BLIP-2 with GPT-4 via LangChain to turn generic alt text into context-rich descriptions. Published on ResearchGate. | Paper: *From Alt-Text to Real Context* |
 | [**Spoken Language ID**](https://github.com/Harsh2k03/Spoken-Language-Identification-Using-MFCC-Features-and-Machine-Learning) | Classifies Hindi, Gujarati and Marathi audio from MFCC features. Compares SVM / Random Forest with a CNN on MFCC spectrograms. | Tested on custom recordings |

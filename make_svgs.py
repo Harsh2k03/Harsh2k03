@@ -217,7 +217,7 @@ def header(name, label, title):
 def stats():
     S = [("33,800+", ["images in my cross-facility", "waste-sorting benchmark"]),
          ("54,305", ["leaf images curated", "from 14 crops"]),
-         ("0.917", ["Dice for crack segmentation", "on unseen source photos"]),
+         ("+12.6", ["F1 points on unseen plant", "species, zero new labels"]),
          ("47", ["Google Cloud skill badges,", "including BigQuery ML"])]
     W, H, gap, pad = 1200, 230, 16, 24
     cw = (W - 2 * pad - 3 * gap) / 4
@@ -229,7 +229,7 @@ def stats():
         body += [f'<text class="lab" x="{x0 + 24:.1f}" y="{pad + 122 + n * 27}">{esc(t)}</text>' for n, t in enumerate(lab)]
     style = f'.num{{{font("A", 900, 50, GOLD)}}}\n.lab{{{font("D", 400, 18.5, INK)}}}'
     used = {("A", 900): "".join(n for n, _ in S), ("D", 400): "".join("".join(l) for _, l in S)}
-    save("stats.svg", svg(W, H, "33,800+ images benchmarked; 54,305 leaf images; 0.917 Dice; 47 Google Cloud skill badges", style, "".join(body), used))
+    save("stats.svg", svg(W, H, "33,800+ images benchmarked; 54,305 leaf images; +12.6 F1 points on unseen plant species with zero new labels; 47 Google Cloud skill badges", style, "".join(body), used))
 
 
 # =====================================================================  generalization-gap chart (static)
